@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horario Semanal - Carlos Godoy</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:0;
+        background:#f4f6f9;
+    }
+
+    header{
+        background:#1e3a8a;
+        color:white;
+        text-align:center;
+        padding:20px;
+        font-size:28px;
+        font-weight:bold;
+    }
+
+    .contenedor{
+        padding:20px;
+        overflow-x:auto;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        min-width:1200px;
+        background:white;
+    }
+
+    th, td{
+        border:1px solid #ccc;
+        padding:15px;
+        vertical-align:top;
+        font-size:14px;
+    }
+
+    th{
+        background:#2563eb;
+        color:white;
+        font-size:18px;
+    }
+
+    .dia-actual{
+        background:#dbeafe !important;
+        border:3px solid #1e40af;
+    }
+
+    .actividad{
+        margin-bottom:8px;
+        padding:6px;
+        border-radius:6px;
+    }
+
+    .correr{ background:#bbf7d0; }
+    .trabajo{ background:#fde68a; }
+    .espiritual{ background:#e9d5ff; }
+    .estudio{ background:#fecaca; }
+
+    footer{
+        text-align:center;
+        padding:15px;
+        background:#1e3a8a;
+        color:white;
+        margin-top:20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+Horario Semanal - Carlos Daniel Godoy
+</header>
+
+<div class="contenedor">
+<table>
+    <tr>
+        <th>Lunes</th>
+        <th>Martes</th>
+        <th>Miércoles</th>
+        <th>Jueves</th>
+        <th>Viernes</th>
+        <th>Sábado</th>
+        <th>Domingo</th>
+    </tr>
+
+    <tr>
+        <!-- LUNES -->
+        <td id="lunes">
+            <div class="actividad correr">6 a 8 - Correr</div>
+            <div class="actividad estudio">9 a 11 - Estudiar</div>
+            <div class="actividad trabajo">
+                13 a 22 - Técnica San Vicente<br>
+                6°3 Laboratorio de Hardware<br>
+                6°3 Sistemas Digitales
+            </div>
+        </td>
+
+        <!-- MARTES -->
+        <td id="martes">
+            <div class="actividad correr">6 a 7 - Correr</div>
+            <div class="actividad trabajo">
+                9 a 11 - EES 7 - 3°1
+            </div>
+            <div class="actividad estudio">
+                Confirmar partes reunión
+            </div>
+            <div class="actividad trabajo">
+                13 a 22 - Técnica San Vicente<br>
+                4°4 Grupo 2 Lab. Sistemas Operativos<br>
+                17 a 19:20 - 6°3 Sistemas Digitales<br>
+                5°4 Bases de Datos
+            </div>
+        </td>
+
+        <!-- MIERCOLES -->
+        <td id="miercoles">
+            <div class="actividad trabajo">
+                7:20 a 9:20 - EES 13
+            </div>
+            <div class="actividad trabajo">
+                13 a 15 - EES 13 San Vicente
+            </div>
+            <div class="actividad trabajo">
+                17 a 22 - Técnica Brandsen 7°5
+            </div>
+        </td>
+
+        <!-- JUEVES -->
+        <td id="jueves">
+            <div class="actividad trabajo">
+                Técnica Glew 7°3
+            </div>
+            <div class="actividad estudio">
+                Almuerzo + Estudio con Juana
+            </div>
+            <div class="actividad espiritual">
+                19 hs - Reunión Teocrática
+            </div>
+        </td>
+
+        <!-- VIERNES -->
+        <td id="viernes">
+            <div class="actividad trabajo">
+                8:20 a 10:40 - EES 7 NTICX
+            </div>
+            <div class="actividad estudio">
+                Almuerzo + Estudio La Atalaya
+            </div>
+            <div class="actividad trabajo">
+                17 a 22 - Técnica San Vicente 7°4
+            </div>
+        </td>
+
+        <!-- SABADO -->
+        <td id="sabado">
+            <div class="actividad correr">7 a 9 - Correr</div>
+            <div class="actividad espiritual">Predicación</div>
+            <div class="actividad estudio">Almuerzo</div>
+            <div class="actividad espiritual">19 a 21 - Reunión Teocrática</div>
+        </td>
+
+        <!-- DOMINGO -->
+        <td id="domingo">
+            <div class="actividad correr">Correr</div>
+            <div class="actividad espiritual">Predicación</div>
+            <div class="actividad estudio">Almuerzo</div>
+            <div class="actividad espiritual">18 hs - Adoración en Familia</div>
+            <div class="actividad estudio">Descanso Final Semanal</div>
+        </td>
+    </tr>
+</table>
+</div>
+
+<footer>
+Sistema de Organización Semanal 2026
+</footer>
+
+<script>
+    // Resaltar día actual automáticamente
+    const dias = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
+    const hoy = new Date().getDay();
+    const idHoy = dias[hoy];
+    const elemento = document.getElementById(idHoy);
+    if(elemento){
+        elemento.classList.add("dia-actual");
+    }
+</script>
+
+</body>
+</html>
